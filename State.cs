@@ -16,6 +16,7 @@ public class State
     public readonly ConcurrentQueue<WaveFrame> StreamB = new();
 
     public int ActualA, ActualB;
+    public int LastSentA, LastSentB;
 
     public int MaxStrength = 200;
     public LimitMode LimitMode = LimitMode.Clamp;
@@ -99,6 +100,8 @@ public class State
                     : (byte)Math.Clamp(desired, 0, limit);
             var valA  = ApplyLimit(DesiredA);
             var valB  = ApplyLimit(DesiredB);
+            LastSentA = valA;
+            LastSentB = valB;
             DirtyA = false;
             DirtyB = false;
 
