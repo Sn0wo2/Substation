@@ -1,0 +1,33 @@
+## .NET build output
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+*.userprefs
+*.vs/
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!*.build.props
+!*.build.targets
+
+## Visual Studio / Rider / VS Code
+.idea/
+.vscode/
+*.sln.docstates
+
+## OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+## Logs / temp
+*.log
+tmp/
+*.tmp
