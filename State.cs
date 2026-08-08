@@ -25,6 +25,7 @@ public class State
     public int MaxB = 200;
     public LimitMode LimitModeA = LimitMode.Clamp;
     public LimitMode LimitModeB = LimitMode.Clamp;
+    public bool SwapChannels;
 
     public void SetLimitA(int max, LimitMode mode)
     {
@@ -128,6 +129,19 @@ public class State
             LastFreqB = freqB; LastIntB = intB;
             LastIntensityA = hasA ? (intA[0] + intA[1] + intA[2] + intA[3]) / 4 : 0;
             LastIntensityB = hasB ? (intB[0] + intB[1] + intB[2] + intB[3]) / 4 : 0;
+
+            if (SwapChannels)
+            {
+                (valA, valB) = (valB, valA);
+                (modeA, modeB) = (modeB, modeA);
+                (freqA, freqB) = (freqB, freqA);
+                (intA, intB) = (intB, intA);
+                (LastSentA, LastSentB) = (LastSentB, LastSentA);
+                (LastFreqA, LastFreqB) = (LastFreqB, LastFreqA);
+                (LastIntA, LastIntB) = (LastIntB, LastIntA);
+                (LastActiveA, LastActiveB) = (LastActiveB, LastActiveA);
+                (LastIntensityA, LastIntensityB) = (LastIntensityB, LastIntensityA);
+            }
 
             return (modeA, valA, modeB, valB, freqA, intA, freqB, intB);
         }
