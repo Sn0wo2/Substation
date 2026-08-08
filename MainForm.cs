@@ -182,7 +182,6 @@ public class MainForm : Form
             Value = 30
         };
         _limitBar.ValueChanged += OnLimitChanged;
-        OnLimitChanged(null, EventArgs.Empty);
         _chkScale = new CheckBox
         {
             Text = "Scale",
@@ -191,6 +190,7 @@ public class MainForm : Form
             Checked = false
         };
         _chkScale.CheckedChanged += OnLimitChanged;
+        OnLimitChanged(null, EventArgs.Empty);
 
         Controls.AddRange(new Control[] { _lblBle, _lblWs, _lblStrength, _lblDeviceName, _txtDeviceName, _btnConnect, _btnTest, _btnMusic, _btnStop, _lblTrack, _lblGaugeA, _gaugeA, _lblGaugeB, _gaugeB, _lblLimit, _limitBar, _chkScale });
 
