@@ -13,12 +13,6 @@ static class Program
         var state  = new State();
         var server = new Server(device, state, Port);
 
-        device.StrengthChanged += (a, b) =>
-        {
-            state.ActualA = a;
-            state.ActualB = b;
-        };
-
         Application.Run(new MainForm(device, state, server));
     }
 }

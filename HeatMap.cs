@@ -37,7 +37,6 @@ public class HeatMap : Panel
 
         int w = Width;
         int h = Height;
-        int colW = Math.Max(1, w / _maxTicks);
 
         // Draw axis labels
         using var font = new Font(FontFamily.GenericMonospace, 7);
@@ -48,7 +47,7 @@ public class HeatMap : Panel
         int plotX = 36;
         int plotW = w - plotX - 4;
         int plotH = h - 4;
-        colW = Math.Max(1, plotW / _maxTicks);
+        int colW = Math.Max(1, plotW / _maxTicks);
 
         for (int i = 0; i < _history.Count; i++)
         {

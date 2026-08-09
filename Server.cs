@@ -242,12 +242,7 @@ public class Server
 
     string DoStatus()
     {
-        return JsonSerializer.Serialize(new StatusResponse
-        {
-            Connected = _device.IsConnected,
-            StrengthA = _device.StrengthA,
-            StrengthB = _device.StrengthB
-        }, JsonOpts);
+        return BuildStatusPush(null);
     }
 
     string DoStrength(Command cmd)

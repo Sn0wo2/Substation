@@ -33,7 +33,7 @@ public class CoyoteDevice : IDisposable
             selector = BluetoothLEDevice.GetDeviceSelectorFromPairingState(false);
             devices  = await DeviceInformation.FindAllAsync(selector);
             var match = devices.FirstOrDefault(d =>
-                d.Name.Contains("47L121000", StringComparison.OrdinalIgnoreCase) ||
+                d.Name.Contains(nameFilter, StringComparison.OrdinalIgnoreCase) ||
                 d.Name.Contains("DG-LAB",   StringComparison.OrdinalIgnoreCase) ||
                 d.Name.Contains("Coyote",   StringComparison.OrdinalIgnoreCase));
             if (match == null)

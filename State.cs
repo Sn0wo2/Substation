@@ -15,8 +15,6 @@ public class State
     public readonly ConcurrentQueue<WaveFrame> StreamA = new();
     public readonly ConcurrentQueue<WaveFrame> StreamB = new();
 
-    public int ActualA, ActualB;
-    public int LastSentA, LastSentB;
     public double LimitScaleA, LimitScaleB;
     public byte[]? LastFreqA, LastIntA, LastFreqB, LastIntB;
     public bool LastActiveA, LastActiveB;
@@ -133,8 +131,6 @@ public class State
                     : (byte)Math.Clamp(desired, 0, max);
             var valA  = ApplyLimit(DesiredA, MaxA, LimitModeA);
             var valB  = ApplyLimit(DesiredB, MaxB, LimitModeB);
-            LastSentA = valA;
-            LastSentB = valB;
             LimitScaleA = DesiredA > 0 ? (double)valA / DesiredA : 0;
             LimitScaleB = DesiredB > 0 ? (double)valB / DesiredB : 0;
             DirtyA = false;
@@ -167,7 +163,6 @@ public class State
                 (modeA, modeB) = (modeB, modeA);
                 (freqA, freqB) = (freqB, freqA);
                 (intA, intB) = (intB, intA);
-                (LastSentA, LastSentB) = (LastSentB, LastSentA);
                 (LastFreqA, LastFreqB) = (LastFreqB, LastFreqA);
                 (LastIntA, LastIntB) = (LastIntB, LastIntA);
                 (LastActiveA, LastActiveB) = (LastActiveB, LastActiveA);

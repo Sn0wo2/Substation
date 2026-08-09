@@ -1,4 +1,3 @@
-using System.Numerics;
 using FftSharp;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
@@ -16,8 +15,6 @@ public class LiveCapture : IDisposable
     readonly Queue<double> _sampleBuffer = new();
     readonly object _bufferLock = new();
 
-    double[]? _prevRhythmMag;
-    double _liveMaxFlux;
     double _liveMaxMelodyEnergy;
     int _sampleRate;
     int _fftsPerTick;
@@ -131,13 +128,9 @@ public class LiveCapture : IDisposable
             var spectrum = FFT.Forward(windowData);
             var mag = FFT.Magnitude(spectrum);
 
-            var (rhythmEnergy, rhythmFlux, melodyEnergy, melodyFreq) =
-                MusicAnalyzer.ExtractFeatures(mag, _prevRhythmMag, _sampleRate);
-
-            _prevRhythmMag = mag;
+            var (melodyEnergy, melodyFreq) = MusicAnalyzer.ExtractFeatures(mag, _sampleRate);
 
             // Adaptive normalization: running max with slow decay
-            _liveMaxFlux = Math.Max(rhythmFlux, _liveMaxFlux * 0.999);
             _liveMaxMelodyEnergy = Math.Max(melodyEnergy, _liveMaxMelodyEnergy * 0.999);
 
             // Drum detection: map this FFT window to a sub-tick (0-3)

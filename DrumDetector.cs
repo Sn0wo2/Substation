@@ -17,11 +17,6 @@ public class DrumDetector
     readonly bool[] _subSnare = new bool[4];
     readonly bool[] _subBrass = new bool[4];
 
-    static readonly byte[] FreqKick = Freq.Compress4(new[] { 150, 150, 150, 150 });
-    static readonly byte[] FreqSnare = Freq.Compress4(new[] { 50, 50, 50, 50 });
-    static readonly byte[] FreqBrass = Freq.Compress4(new[] { 10, 10, 10, 10 });
-    static readonly byte[] FreqSilent = Freq.Compress4(new[] { 10, 10, 10, 10 });
-
     public void ProcessWindow(double[] magnitude, int sampleRate, int windowSize, int subTickIndex)
     {
         if (subTickIndex < 0 || subTickIndex > 3) return;
@@ -66,7 +61,7 @@ public class DrumDetector
     public WaveFrame BuildFrame()
     {
         var intensity = new byte[4];
-        var freqBytes = new byte[16]; // 4 sub-ticks × 4 bytes (but we use per-sub-tick freq)
+        var freqBytes = new byte[4];
 
         for (int i = 0; i < 4; i++)
         {
